@@ -167,8 +167,23 @@ const getFeed = async (req, res) => {
     const { page = 1, limit = 10 } = req.query;
     const user_id = req.user.id;
 
-    const result = await SocialMediaService.getFeed(user_id, page, limit);
-    res.status(200).json(result);
+    // const result = await SocialMediaService.getFeed(user_id, page, limit);
+    // res.status(200).json(result);
+
+    posts = await SocialMediaService.getFeed(user_id, page, limit);
+
+    res.status(200).json({
+      success: true,
+      message: 'Feed retrieved successfully',
+      data: posts.data,
+      active_filters: filters,
+      pagination: {
+        current_page: posts.current_page,
+        per_page: page,
+        total: posts.total,
+        last_page: posts.last_page
+      }
+    });
   } catch (error) {
     console.error('Error in getFeed:', error);
     res.status(500).json({

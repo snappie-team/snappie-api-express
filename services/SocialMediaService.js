@@ -6,12 +6,17 @@ const Post = require("../models/Post");
 const UserFollow = require("../models/UserFollow");
 const UserLike = require("../models/UserLike");
 const UserComment = require("../models/UserComment");
+const BaseService = require("./BaseService");
 
 /**
  * SocialMediaService
  * Mengelola logika bisnis untuk fitur social media (follow, posts, likes, comments)
  */
 class SocialMediaService {
+  // class SocialMediaService extends BaseService {
+  //   constructor() {
+  //     super(Post);
+  //   }
   /**
    * Follow a user
    * @param {number} follower_id - ID pengguna yang melakukan follow
@@ -372,8 +377,24 @@ class SocialMediaService {
           },
         },
       };
+      // console.log('--------------------');
+      // console.log(`this is posts: ${posts}`);
+      
+      // const result = posts.map((posts) => ({
+      //   ...posts.toJSON(),
+      // }))
+
+      // const result = 
+
+      // return {
+      //   data: result,
+      //   current_page: page,
+      //   per_page: limit,
+      //   total: result.length,
+      //   last_page: Math.ceil(result.length / limit),
+      // };
     } catch (error) {
-      throw error;
+      throw new Error(`Error getting posts feed: ${error.message}`);
     }
   }
 

@@ -26,7 +26,7 @@ const createCheckin = async (req, res) => {
       place_id,
       latitude,
       longitude,
-      proof_image_url,
+      proof_image_url,  
       additional_info,
     });
 
